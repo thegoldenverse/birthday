@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#371039">
+<title>For My Love ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#ffda83;--pink:#ff8dc5;--purple:#371039;--light:#ffe6f2}
+body{min-height:100vh;font-family:'Playfair Display',Georgia,serif;color:white;overflow-x:hidden;background:#371039}
+.background{position:fixed;inset:0;z-index:-3;background:linear-gradient(rgba(30,5,35,.48),rgba(30,5,35,.58)),url("roro.jpeg") center 35%/cover no-repeat}
+#particleCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 15px}
+.card{width:min(440px,95%);padding:35px 25px;text-align:center;border-radius:30px;background:rgba(65,12,65,.76);border:1.5px solid var(--gold);backdrop-filter:blur(8px);box-shadow:0 0 30px #ff64b859}
+h1{color:var(--gold);font-size:clamp(30px,7vw,43px);margin-bottom:12px;text-shadow:0 0 15px #ff75b9}
+.subtitle{letter-spacing:4px;font-size:11px;margin-bottom:22px;color:#ffe8bd}
+.cake{font-size:65px;margin-bottom:15px;animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-9px)}}
+.message{font-size:22px;color:#ffdbec;margin:15px 0}
+.small{font-size:15px;color:#ffe6f2;margin-bottom:25px}
+.dots{display:flex;justify-content:center;gap:13px;margin:22px 0}
+.dot{width:13px;height:13px;border:2px solid var(--gold);border-radius:50%}
+.dot.active{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:260px;margin:20px auto}
+.key{width:70px;height:70px;border-radius:50%;border:2px solid #ffcc71;background:linear-gradient(135deg,#e83c9b,#9d287d);color:white;font-size:23px;cursor:pointer;transition:transform .15s}
+.key:active{transform:scale(.92)}
+.hint{color:#ffd6e9;min-height:22px;font-size:14px}
+.footer{color:#ffdfad;font-style:italic;margin-top:20px}
+#surprise,#memories,#puzzlePage,#finalPage,#birthdayPage,#videoPage{display:none}
+.letter-title{color:var(--gold);font-size:36px;margin:15px 0}
+.letter-photo{width:min(260px,75vw);aspect-ratio:1;object-fit:cover;display:block;margin:25px auto;border:4px solid var(--gold);clip-path:path("M130 235 C110 215 15 145 15 75 C15 5 100 -10 130 55 C160 -10 245 5 245 75 C245 145 150 215 130 235 Z");filter:drop-shadow(0 0 12px #ff7fbd)}
+.letter-paper{background:#ffffff20;border:1px solid var(--gold);border-radius:22px;padding:28px 22px;margin:22px 0;line-height:2;font-size:17px}
+.letter-paper h2,.hidden-message h2{color:#ffdc91}
+.signature{color:var(--gold);font-size:25px;font-style:italic;margin-top:25px}
+.heart-decoration{font-size:32px;animation:heartbeat 1s ease-in-out infinite}
+@keyframes heartbeat{50%{transform:scale(1.13)}}
+.love-button,.next-button,.back-button,.quiz-submit{display:block;margin:20px auto;padding:15px 35px;background:linear-gradient(135deg,#ff69ad,#a83280,#70245f);border:2px solid var(--gold);border-radius:40px;color:white;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px #ffb6dc80;transition:transform .2s}
+.next-button:hover,.back-button:hover,.love-button:hover,.quiz-submit:hover{transform:scale(1.04)}
+.hidden-message,.quiz-result{display:none;margin-top:25px;padding:22px;border-radius:20px;background:#ffffff25;border:1px solid var(--gold);line-height:2}
+#memories,#puzzlePage,#finalPage{padding:35px 15px;text-align:center;animation:pageIn .35s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.gallery-subtitle{color:#ffe6f2;margin-bottom:30px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:650px;margin:25px auto}
+.photo{background:#fff9f2;padding:9px 9px 18px;box-shadow:0 5px 18px #250b2b66;transform:rotate(-2deg)}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.photo p{color:#843568;margin:12px 0 0;font-size:14px}
+.end-message{max-width:450px;margin:35px auto;line-height:1.8;font-size:18px}
+.puzzle-card,.final-card{width:min(500px,95%);margin:20px auto;padding:28px 18px;border:2px solid var(--gold);border-radius:28px;background:rgba(80,15,75,.78);box-shadow:0 0 30px #ff64b866}
+.puzzle-text{color:#ffe6f2;line-height:1.8;margin:15px 0}
+.puzzle-board{width:min(330px,88vw);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:22px auto;padding:4px;background:var(--gold);border-radius:12px}
+.puzzle-slot{min-width:0;min-height:0;background:#ffffff25;border:1px dashed white;overflow:hidden}
+.puzzle-piece{width:100%;height:100%;display:block;border:1px solid white;background-image:url("roro2.jpeg");background-size:300% 300%;background-repeat:no-repeat;cursor:pointer;touch-action:manipulation}
+.puzzle-status{color:#ffe3ef;min-height:30px;margin:12px 0}
+.puzzle-help{color:#ffdb83;font-size:14px;line-height:1.7}
+.shuffle-button{background:linear-gradient(135deg,#ff69ad,#a83280);border:2px solid var(--gold);color:white;border-radius:30px;padding:12px 25px;font-size:16px;cursor:pointer;margin:12px auto}
+.quiz-question{background:#ffffff25;border:1px solid var(--gold);border-radius:20px;padding:18px 14px;margin:18px 0;text-align:left}
+.quiz-question h2{color:var(--gold);font-size:19px;margin-bottom:14px}
+.quiz-option{display:block;width:100%;padding:12px 14px;margin:9px 0;border:1px solid var(--gold);border-radius:13px;background:#ffffff1a;color:white;font-family:Georgia,serif;font-size:16px;text-align:left;cursor:pointer}
+.quiz-option.selected{background:#a83280;border:2px solid var(--gold)}
+.quiz-option.wrong{background:#e6b832!important;color:#371039!important}
+.quiz-option.correct{background:#38a86b!important;color:white!important}
+.quiz-score{color:var(--gold);font-size:32px;font-weight:bold;margin:12px}
+.quiz-result h2{color:var(--gold)}
+
+/* PAGE 6 */
+#birthdayPage{display:none;min-height:100vh;padding:35px 14px 55px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 8%,#793b79 0%,transparent 42%),linear-gradient(145deg,#1d0929,#371039,#17091f);animation:pageIn .6s ease both}
+.arcade-wrap{width:min(520px,100%);margin:auto;position:relative;z-index:2}
+.arcade-header{margin-bottom:25px}
+.arcade-label{color:var(--gold);letter-spacing:4px;font-size:11px;margin-bottom:12px}
+.arcade-header h1{font-size:clamp(32px,8vw,46px)}
+.arcade-subtitle{color:#ffe6f2;line-height:1.7;font-size:15px}
+.countdown-card,.game-card,.prize-card{background:rgba(55,13,60,.82);border:1.5px solid var(--gold);border-radius:25px;padding:22px 15px;margin:20px auto;box-shadow:0 0 25px #ff64b833;backdrop-filter:blur(8px)}
+.section-title{color:var(--gold);font-size:23px;margin-bottom:8px}
+.section-caption{color:#ffe6f2;font-size:13px;line-height:1.6;margin-bottom:18px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.time-box{background:linear-gradient(145deg,#792b75,#421446);border:1px solid #ffca87;border-radius:14px;padding:13px 4px;box-shadow:inset 0 0 12px #ff8dc522}
+.time-number{display:block;color:var(--gold);font-size:clamp(23px,6vw,31px);font-weight:bold}
+.time-unit{display:block;color:#ffe6f2;font-size:10px;letter-spacing:1px;margin-top:5px}
+.countdown-note{color:#ffbddd;font-size:12px;margin-top:14px}
+.arcade-score-row{display:flex;justify-content:space-around;gap:8px;margin:12px 0 17px}
+.score-pill{flex:1;background:#ffffff13;border:1px solid #ffda83;border-radius:14px;padding:10px 5px;color:#ffe6f2;font-size:12px}
+.score-pill strong{display:block;color:var(--gold);font-size:22px;margin-top:4px}
+.game-arena{position:relative;overflow:hidden;width:100%;height:260px;border:1px dashed #ffda83;border-radius:18px;background:radial-gradient(circle at 50% 50%,#7a357a66,transparent 65%),linear-gradient(145deg,#2b0b35,#50194f);touch-action:manipulation}
+.arena-hint{color:#ffdbec;font-size:13px;line-height:1.7;padding:15px}
+.balloon{position:absolute;width:48px;height:58px;border:0;border-radius:50% 50% 45% 45%;cursor:pointer;font-size:24px;display:grid;place-items:center;box-shadow:inset -6px -7px 10px #0002,0 0 13px #ffffff30;animation:balloonFloat 2.5s ease-in-out infinite alternate;touch-action:manipulation}
+.balloon::after{content:"";position:absolute;left:50%;bottom:-12px;width:1px;height:14px;background:#ffe6f2aa}
+@keyframes balloonFloat{to{transform:translateY(-9px) rotate(5deg)}}
+.game-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.game-button{border:1.5px solid var(--gold);border-radius:30px;padding:12px 20px;background:linear-gradient(135deg,#ff69ad,#a83280);color:white;font-family:inherit;font-size:15px;cursor:pointer;box-shadow:0 0 15px #ff8dc544}
+.game-button:disabled{opacity:.45;cursor:not-allowed}
+.game-status{min-height:26px;color:#ffe6f2;font-size:14px;margin-top:12px;line-height:1.6}
+.star-arena{position:relative;height:220px;border:1px dashed #ffda83;border-radius:18px;overflow:hidden;background:radial-gradient(circle,#67306c,#250d31)}
+.star-target{position:absolute;border:0;background:transparent;font-size:32px;cursor:pointer;filter:drop-shadow(0 0 8px #ffda83);animation:starPulse .8s ease-in-out infinite alternate}
+@keyframes starPulse{to{transform:scale(1.25) rotate(12deg)}}
+.prize-box{font-size:85px;cursor:pointer;display:inline-block;filter:drop-shadow(0 0 15px #ffda83);transition:transform .25s;animation:giftBounce 1.5s ease-in-out infinite}
+@keyframes giftBounce{50%{transform:translateY(-8px) rotate(3deg)}}
+.prize-box:hover{transform:scale(1.08)}
+.prize-instruction{color:#ffe6f2;font-size:14px;line-height:1.7;margin:10px 0}
+.gift-reveal{display:none;margin-top:20px;padding:20px 14px;background:#ffffff15;border:1px solid var(--gold);border-radius:18px;line-height:1.9;color:#ffe6f2;animation:pageIn .6s ease both}
+.gift-reveal h2{color:var(--gold);margin-bottom:12px}
+.arcade-complete{display:none;color:var(--gold);font-size:15px;margin-top:14px;line-height:1.7}
+.arcade-back{margin:25px auto}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;z-index:20;animation:confettiFall 3s linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* PAGE 7 - VIDEO */
+#videoPage{display:none;min-height:100vh;padding:35px 15px 55px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#71366f 0%,transparent 55%),linear-gradient(145deg,#180821,#371039,#17091f);animation:pageIn .6s ease both}
+.cinema-wrap{width:min(650px,100%);margin:auto;position:relative;z-index:2}
+.cinema-label{color:var(--gold);font-size:11px;letter-spacing:5px;margin:15px 0}
+.cinema-title{color:var(--gold);font-size:clamp(34px,8vw,48px);text-shadow:0 0 18px #ff75b9;margin-bottom:12px}
+.cinema-subtitle{color:#ffe6f2;font-size:15px;line-height:1.8;margin-bottom:25px}
+.cinema-screen{position:relative;padding:9px;border-radius:23px;background:linear-gradient(135deg,#ffda83,#ff8dc5,#a83280,#ffda83);box-shadow:0 0 25px #ff8dc577,0 0 60px #ff8dc522}
+.cinema-screen video{display:block;width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:contain;background:#100715;border-radius:15px}
+.cinema-caption{color:#ffe6f2;font-size:14px;line-height:1.8;margin:22px auto}
+.video-end-message{display:none;margin:25px auto;padding:25px 18px;border:1px solid var(--gold);border-radius:22px;background:#ffffff16;line-height:1.9;animation:pageIn .7s ease both}
+.video-end-message h2{color:var(--gold);font-size:27px;margin-bottom:12px}
+.video-end-message .big-hearts{font-size:35px;margin:15px 0}
+.cinema-button{display:block;margin:20px auto;padding:14px 27px;border:2px solid var(--gold);border-radius:35px;background:linear-gradient(135deg,#ff69ad,#a83280,#70245f);color:white;font-family:inherit;font-size:16px;cursor:pointer;box-shadow:0 0 18px #ff8dc555}
+.video-next{display:none}
+.video-note{color:#ffda83;font-size:12px;margin-top:15px}
+
+@media(max-width:500px){
+ .card{padding:27px 16px}
+ .key{width:62px;height:62px}
+ .letter-paper{padding:22px 15px;font-size:16px}
+ .letter-title{font-size:30px}
+ .gallery{gap:12px}
+ .countdown-card,.game-card,.prize-card{padding:19px 12px}
+ .game-arena{height:240px}
+ .cinema-screen{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div class="background"></div>
+<canvas id="particleCanvas"></canvas>
+
+<audio id="backgroundMusic" loop playsinline preload="auto">
+ <source src="baasheq-rouhak.mp4" type="audio/mp4">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="lockContainer">
+ <div class="card">
+  <div class="heart-decoration">💗 ✨ 💗</div>
+  <div class="cake">🎂</div>
+  <h1>For My Love ❤️</h1>
+  <div class="subtitle">YOUR SPECIAL DAY</div>
+  <div class="message">Happy Birthday, My Love!</div>
+  <p class="small">A little surprise made just for you ♡</p>
+  <h3>Enter Our Date</h3>
+  <div class="dots">
+   <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+   <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="keypad">
+   <button class="key" onclick="press(1)">1</button>
+   <button class="key" onclick="press(2)">2</button>
+   <button class="key" onclick="press(3)">3</button>
+   <button class="key" onclick="press(4)">4</button>
+   <button class="key" onclick="press(5)">5</button>
+   <button class="key" onclick="press(6)">6</button>
+   <button class="key" onclick="press(7)">7</button>
+   <button class="key" onclick="press(8)">8</button>
+   <button class="key" onclick="press(9)">9</button>
+   <button class="key" onclick="clearCode()">C</button>
+   <button class="key" onclick="press(0)">0</button>
+   <button class="key" onclick="backspace()">⌫</button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <p class="footer">A Special Surprise Is Waiting For You ♡</p>
+ </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="surprise">
+ <div class="container">
+  <div class="card" style="width:min(700px,95%)">
+   <div class="heart-decoration">💗 ✨ 💗</div>
+   <h1 class="letter-title">A Letter For You ❤️</h1>
+   <div class="subtitle">OPEN YOUR HEART</div>
+   <div class="cake">🎂</div>
+   <img src="roro.jpeg" class="letter-photo" alt="Our Picture">
+   <div class="letter-paper">
+    <h2>To My Special Boy ❤️</h2><br>
+    Happy Birthday, My Love! 🎂<br><br>
+    I don't even know where to start, but I just want you to know how special you are to me.<br><br>
+    I'm so grateful to have you in my life. You make my days brighter, my smiles bigger, and my memories more beautiful.<br><br>
+    On your special day, I wish you endless happiness, success, good health, and all the beautiful things you deserve.<br><br>
+    I hope this new year of your life brings you everything you've been wishing for.<br><br>
+    Thank you for being someone who makes life a little more beautiful.<br><br>
+    Never forget how special you are to me. I wish you nothing but the best, today and always. ❤️
+    <div class="signature">With all my love,<br>Yours ♡</div>
+   </div>
+   <div class="heart-decoration">💕 🎂 🌹 💖</div>
+   <button class="love-button" onclick="showMessage()">One More Thing ❤️</button>
+   <div class="hidden-message" id="extraMessage">
+    <h2>You Are My Favorite Person! 💗</h2>
+    I hope this little surprise makes you smile.<br><br>
+    No matter how many birthdays come, I hope every single one brings you more happiness and beautiful memories.<br><br>
+    You deserve the world!<br><br>
+    Happy Birthday Once Again! 🎉❤️
+   </div>
+   <p class="footer">Made With Love, Just For You ♡</p>
+   <button class="back-button" onclick="showPage(1)">← Back</button>
+   <button class="next-button" onclick="showPage(3)">Next Page ❤️</button>
+  </div>
+ </div>
+</div>
+
+<!-- PAGE 3 -->
+<section id="memories">
+ <h1>Our Little Memories ❤️</h1>
+ <p class="gallery-subtitle">Every picture tells a little story ✨</p>
+ <div class="gallery">
+  <div class="photo"><img src="roro.jpeg" alt="Memory 1"><p>My favorite memory ❤️</p></div>
+  <div class="photo"><img src="roro2.jpeg" alt="Memory 2"><p>Us together 💗</p></div>
+  <div class="photo"><img src="roro3.jpeg" alt="Memory 3"><p>A moment to remember ✨</p></div>
+  <div class="photo"><img src="roro4.jpeg" alt="Memory 4"><p>My happy place ❤️</p></div>
+  <div class="photo"><img src="roro5.jpeg" alt="Memory 5"><p>Little moments 💕</p></div>
+  <div class="photo"><img src="roro6.jpeg" alt="Memory 6"><p>Forever a memory 🌷</p></div>
+  <div class="photo"><img src="roro7.jpeg" alt="Memory 7"><p>Just us 💗</p></div>
+  <div class="photo"><img src="roro8.jpeg" alt="Memory 8"><p>My favorite people ❤️</p></div>
+ </div>
+ <div class="end-message">
+  No matter how many pictures we take, my favorite moments are the ones spent with you. ❤️
+  <br>Happy Birthday! 🎂
+ </div>
+ <button class="back-button" onclick="showPage(2)">← Back</button>
+ <button class="next-button" onclick="startPuzzle()">Solve The Puzzle 🧩</button>
+</section>
+
+<!-- PAGE 4 -->
+<section id="puzzlePage">
+ <div class="puzzle-card">
+  <div class="heart-decoration">💗 ✨ 🧩</div>
+  <h1>One Little Puzzle ❤️</h1>
+  <p class="puzzle-text">Your final surprise is hidden behind this puzzle!<br>Drag every piece into its correct place.</p>
+  <div class="puzzle-board" id="puzzleBoard"></div>
+  <p class="puzzle-status" id="puzzleStatus">Put all 9 pieces in the correct places! 💕</p>
+  <p class="puzzle-help">Touch and hold a piece, then drag it to another place. You can also tap two pieces to swap them.</p>
+  <button class="shuffle-button" onclick="startPuzzle()">Shuffle Again 🔀</button>
+  <button class="back-button" onclick="showPage(3)">← Back</button>
+ </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="finalPage">
+ <div class="final-card">
+  <div class="heart-decoration">💗 ✨ 💗</div>
+  <h1>How Well Do You Know Me? ❤️</h1>
+  <p class="puzzle-text">Let's see how much you know about me!<br>Choose the correct answers. 💕</p>
+  <div id="quizQuestions">
+   <div class="quiz-question" data-question="0">
+    <h2>1. What's my favorite color? 🎨</h2>
+    <button class="quiz-option" onclick="selectAnswer(0,0,this)">Pink</button>
+    <button class="quiz-option" onclick="selectAnswer(0,1,this)">Black</button>
+    <button class="quiz-option" onclick="selectAnswer(0,2,this)">Blue</button>
+    <button class="quiz-option" onclick="selectAnswer(0,3,this)">Purple</button>
+   </div>
+   <div class="quiz-question" data-question="1">
+    <h2>2. What's my favorite food? 🍕</h2>
+    <button class="quiz-option" onclick="selectAnswer(1,0,this)">Burger</button>
+    <button class="quiz-option" onclick="selectAnswer(1,1,this)">Sushi</button>
+    <button class="quiz-option" onclick="selectAnswer(1,2,this)">Pizza</button>
+    <button class="quiz-option" onclick="selectAnswer(1,3,this)">Pasta</button>
+   </div>
+   <div class="quiz-question" data-question="2">
+    <h2>3. What's my favorite season? ❄️</h2>
+    <button class="quiz-option" onclick="selectAnswer(2,0,this)">Summer</button>
+    <button class="quiz-option" onclick="selectAnswer(2,1,this)">Spring</button>
+    <button class="quiz-option" onclick="selectAnswer(2,2,this)">Autumn</button>
+    <button class="quiz-option" onclick="selectAnswer(2,3,this)">Winter</button>
+   </div>
+   <div class="quiz-question" data-question="3">
+    <h2>4. What's my favorite drink? 🥭</h2>
+    <button class="quiz-option" onclick="selectAnswer(3,0,this)">Orange</button>
+    <button class="quiz-option" onclick="selectAnswer(3,1,this)">Mango</button>
+    <button class="quiz-option" onclick="selectAnswer(3,2,this)">Strawberry</button>
+    <button class="quiz-option" onclick="selectAnswer(3,3,this)">Lemonade</button>
+   </div>
+   <div class="quiz-question" data-question="4">
+    <h2>5. What's my favorite dessert? 🍫</h2>
+    <button class="quiz-option" onclick="selectAnswer(4,0,this)">Ice Cream</button>
+    <button class="quiz-option" onclick="selectAnswer(4,1,this)">Cake</button>
+    <button class="quiz-option" onclick="selectAnswer(4,2,this)">Chocolate</button>
+    <button class="quiz-option" onclick="selectAnswer(4,3,this)">Cookies</button>
+   </div>
+   <div class="quiz-question" data-question="5">
+    <h2>6. What's my favorite animal? 🐱</h2>
+    <button class="quiz-option" onclick="selectAnswer(5,0,this)">Dog</button>
+    <button class="quiz-option" onclick="selectAnswer(5,1,this)">Rabbit</button>
+    <button class="quiz-option" onclick="selectAnswer(5,2,this)">Cat</button>
+    <button class="quiz-option" onclick="selectAnswer(5,3,this)">Dolphin</button>
+   </div>
+  </div>
+  <button class="quiz-submit" onclick="submitQuiz()">Check My Answers ❤️</button>
+  <div class="quiz-result" id="quizResult">
+   <h2 id="resultTitle">Your Result 💗</h2>
+   <div class="quiz-score" id="resultScore"></div>
+   <p id="resultMessage"></p>
+   <div style="font-size:35px;margin-top:15px">💗 💕 💖</div>
+   <button class="shuffle-button" onclick="resetQuiz()">Try Again 🔄</button>
+  </div>
+  <p class="puzzle-text">I hope you know me as much as I know you. ❤️</p>
+  <button class="back-button" onclick="showPage(4)">← Back To Puzzle</button>
+  <button class="next-button" onclick="showPage(6)">Enter The Birthday Arcade 🎮</button>
+ </div>
+</section>
+
+<!-- PAGE 6 -->
+<section id="birthdayPage">
+ <div class="arcade-wrap">
+  <div class="arcade-header">
+   <div class="heart-decoration">🎮 ✨ 🎂</div>
+   <p class="arcade-label">WELCOME TO YOUR BIRTHDAY WORLD</p>
+   <h1>Birthday Arcade!</h1>
+   <p class="arcade-subtitle">Ready to play, collect points and unlock your surprise? 💗</p>
+  </div>
+
+  <div class="countdown-card">
+   <h2 class="section-title">⏳ Next Birthday Countdown</h2>
+   <p class="section-caption">The countdown to another special day begins...</p>
+   <div class="countdown-grid">
+    <div class="time-box"><span class="time-number" id="days">000</span><span class="time-unit">DAYS</span></div>
+    <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-unit">HOURS</span></div>
+    <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-unit">MINUTES</span></div>
+    <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-unit">SECONDS</span></div>
+   </div>
+   <p class="countdown-note" id="countdownNote">Counting down to your next birthday! 🎂</p>
+  </div>
+
+  <div class="game-card">
+   <h2 class="section-title">🎈 Balloon Pop Challenge</h2>
+   <p class="section-caption">Pop as many balloons as you can in 15 seconds! Every balloon gives you one point.</p>
+   <div class="arcade-score-row">
+    <div class="score-pill">SCORE<strong id="balloonScore">0</strong></div>
+    <div class="score-pill">TIME LEFT<strong id="balloonTime">15</strong></div>
+    <div class="score-pill">BEST<strong id="balloonBest">0</strong></div>
+   </div>
+   <div class="game-arena" id="balloonArena">
+    <p class="arena-hint" id="balloonHint">Press START and tap the balloons before they disappear! 🎈</p>
+   </div>
+   <div class="game-controls">
+    <button class="game-button" id="balloonStart" onclick="startBalloonGame()">Start Game 🎈</button>
+   </div>
+   <p class="game-status" id="balloonStatus">Ready? Let's see how quick you are!</p>
+  </div>
+
+  <div class="game-card">
+   <h2 class="section-title">⭐ Catch The Stars</h2>
+   <p class="section-caption">Tap 5 stars before the time runs out to win more points!</p>
+   <div class="arcade-score-row">
+    <div class="score-pill">STARS<strong id="starScore">0 / 5</strong></div>
+    <div class="score-pill">TIME LEFT<strong id="starTime">20</strong></div>
+   </div>
+   <div class="star-arena" id="starArena">
+    <p class="arena-hint" id="starHint">Your stars are waiting... ⭐</p>
+   </div>
+   <div class="game-controls">
+    <button class="game-button" id="starStart" onclick="startStarGame()">Start Challenge ⭐</button>
+   </div>
+   <p class="game-status" id="starStatus">Catch 5 stars to unlock your next surprise!</p>
+  </div>
+
+  <div class="prize-card">
+   <h2 class="section-title">🎁 The Mystery Gift</h2>
+   <p class="section-caption">Complete both games to unlock your birthday gift!</p>
+   <div class="arcade-score-row">
+    <div class="score-pill">BALLOON GAME<strong id="balloonProgress">🔒</strong></div>
+    <div class="score-pill">STAR GAME<strong id="starProgress">🔒</strong></div>
+   </div>
+   <div class="prize-box" id="giftBox" onclick="openGift()" role="button" tabindex="0" aria-label="Open birthday gift">🎁</div>
+   <p class="prize-instruction" id="giftInstruction">Win both games first, then tap the gift! 💗</p>
+   <div class="arcade-complete" id="arcadeComplete">YOU DID IT! BOTH CHALLENGES COMPLETED! 🏆</div>
+   <div class="gift-reveal" id="giftReveal">
+    <h2>🎉 SURPRISE UNLOCKED! 🎉</h2>
+    <div style="font-size:55px;margin:12px">🏆 🎂 🎊</div>
+    <p>
+     Congratulations, Birthday Champion!<br><br>
+     You completed the Birthday Arcade!<br>
+     Here's your very own little birthday celebration. ❤️<br><br>
+     May your next year be full of happiness, success, laughter and beautiful surprises.
+    </p>
+    <div style="font-size:32px;margin-top:15px">🎈 🎁 ⭐ 💗 🎉</div>
+   </div>
+  </div>
+
+  <button class="back-button arcade-back" onclick="showPage(5)">← Back To Quiz</button>
+  <button class="next-button" onclick="showPage(7)">Watch Your Birthday Movie 🎬</button>
+  <p class="footer">Thanks for playing! Happy Birthday! ❤️</p>
+ </div>
+</section>
+
+<!-- PAGE 7 -->
+<section id="videoPage">
+ <div class="cinema-wrap">
+  <div class="heart-decoration">✨ 🎬 ✨</div>
+  <p class="cinema-label">A SPECIAL MOMENT</p>
+  <h1 class="cinema-title">Cinema Moment</h1>
+  <p class="cinema-subtitle">A little movie made just for you... ❤️</p>
+  <div class="cinema-screen">
+   <video id="birthdayVideo" controls playsinline preload="metadata" poster="roro.jpeg">
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support this video.
+   </video>
+  </div>
+  <p class="cinema-caption">Take a little moment, sit back and enjoy. 💗</p>
+  <p class="video-note">A little movie, made to make you smile ✨</p>
+  <div class="video-end-message" id="videoEndMessage">
+   <div class="heart-decoration">💗 ✨ 💗</div>
+   <h2>The End... For Now ❤️</h2>
+   <p>Hope this little surprise made your day a little brighter.</p>
+   <div class="big-hearts">🎂 💕 🌹 ⭐</div>
+   <p>Happy Birthday! 🎉</p>
+  </div>
+  <button class="cinema-button video-next" id="videoReplay" onclick="replayVideo()">Watch Again ↻</button>
+  <button class="cinema-button" onclick="showPage(1)">back to first page</button>
+ </div>
+</section>
+
+<script>
+/* BIRTHDAY SETTINGS */
+const BIRTHDAY_MONTH=12;
+const BIRTHDAY_DAY=24;
+
+/* MUSIC + VIDEO AUDIO CONTROL */
+const backgroundMusic=document.getElementById("backgroundMusic");
+const birthdayVideo=document.getElementById("birthdayVideo");
+let musicStarted=false;
+
+function playBackgroundMusic(){
+ if(birthdayVideo && !birthdayVideo.paused && !birthdayVideo.ended)return;
+
+ backgroundMusic.play()
+  .then(()=>{musicStarted=true})
+  .catch(()=>{});
+}
+
+function startMusic(){
+ if(musicStarted)return;
+ if(birthdayVideo && !birthdayVideo.paused && !birthdayVideo.ended)return;
+ playBackgroundMusic();
+}
+
+/* Start website music after the visitor's first interaction */
+document.addEventListener("click",startMusic);
+
+/* When the video starts, stop website music */
+birthdayVideo.addEventListener("play",()=>{
+ backgroundMusic.pause();
+ videoEndMessage.style.display="none";
+ videoReplay.style.display="none";
+});
+
+/* When the video is paused, resume website music */
+birthdayVideo.addEventListener("pause",()=>{
+ if(!birthdayVideo.ended){
+  playBackgroundMusic();
+ }
+});
+
+/* When the video finishes, resume website music */
+birthdayVideo.addEventListener("ended",()=>{
+ playBackgroundMusic();
+ videoEndMessage.style.display="block";
+ videoReplay.style.display="block";
+ spawnConfetti();
+ spawnHeartBurst(window.innerWidth/2,window.innerHeight/2);
+ videoEndMessage.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* PASSCODE */
+const correctCode="292021";
+let entered="";
+
+function press(number){
+ startMusic();
+ if(entered.length>=6)return;
+ entered+=number;
+ updateDots();
+ if(entered.length===6)setTimeout(checkCode,300);
+}
+
+function updateDots(){
+ document.querySelectorAll(".dot").forEach((dot,index)=>{
+  dot.classList.toggle("active",index<entered.length);
+ });
+}
+
+function clearCode(){
+ entered="";
+ updateDots();
+ document.getElementById("hint").textContent="";
+}
+
+function backspace(){
+ entered=entered.slice(0,-1);
+ updateDots();
+}
+
+function checkCode(){
+ if(entered===correctCode){
+  showPage(2);
+  entered="";
+  updateDots();
+ }else{
+  document.getElementById("hint").textContent="Wrong passcode! Try again ❤️";
+  entered="";
+  updateDots();
+ }
+}
+
+/* PAGE NAVIGATION */
+function showPage(number){
+ const ids=["surprise","memories","puzzlePage","finalPage","birthdayPage","videoPage"];
+ document.getElementById("lockContainer").style.display="none";
+ ids.forEach(id=>document.getElementById(id).style.display="none");
+
+ if(number===1)document.getElementById("lockContainer").style.display="flex";
+ if(number===2)document.getElementById("surprise").style.display="block";
+ if(number===3)document.getElementById("memories").style.display="block";
+ if(number===4)document.getElementById("puzzlePage").style.display="block";
+ if(number===5)document.getElementById("finalPage").style.display="block";
+
+ if(number===6){
+  document.getElementById("birthdayPage").style.display="block";
+  updateCountdown();
+ }
+
+ if(number===7){
+  document.getElementById("videoPage").style.display="block";
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showMessage(){
+ const message=document.getElementById("extraMessage");
+ message.style.display="block";
+ message.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* PUZZLE */
+let puzzleOrder=[];
+let firstSelected=null;
+let puzzleSolved=false;
+
+function shuffleArray(array){
+ for(let i=array.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
+ }
+ return array;
+}
+
+function startPuzzle(){
+ puzzleOrder=shuffleArray([0,1,2,3,4,5,6,7,8]);
+ if(puzzleOrder.every((piece,index)=>piece===index)){
+  [puzzleOrder[0],puzzleOrder[1]]=[puzzleOrder[1],puzzleOrder[0]];
+ }
+ firstSelected=null;
+ puzzleSolved=false;
+ document.getElementById("puzzleStatus").textContent="Drag the pieces or tap two pieces to swap them! ❤️";
+ renderPuzzle();
+ showPage(4);
+}
+
+function renderPuzzle(){
+ const board=document.getElementById("puzzleBoard");
+ board.innerHTML="";
+
+ for(let slotIndex=0;slotIndex<9;slotIndex++){
+  const slot=document.createElement("div");
+  slot.className="puzzle-slot";
+
+  const pieceNumber=puzzleOrder[slotIndex];
+  const piece=document.createElement("button");
+  piece.type="button";
+  piece.className="puzzle-piece";
+
+  const row=Math.floor(pieceNumber/3);
+  const column=pieceNumber%3;
+  piece.style.backgroundPosition=`${column*50}% ${row*50}%`;
+  piece.draggable=true;
+
+  piece.addEventListener("dragstart",event=>event.dataTransfer.setData("text/plain",slotIndex));
+  piece.addEventListener("click",()=>tapPiece(slotIndex));
+
+  slot.addEventListener("dragover",event=>event.preventDefault());
+  slot.addEventListener("drop",event=>{
+   event.preventDefault();
+   swapPieces(Number(event.dataTransfer.getData("text/plain")),slotIndex);
+  });
+
+  slot.appendChild(piece);
+  board.appendChild(slot);
+ }
+}
+
+function tapPiece(index){
+ if(puzzleSolved)return;
+
+ if(firstSelected===null){
+  firstSelected=index;
+  document.getElementById("puzzleStatus").textContent="Now tap the place where you want to move it! 💗";
+  document.querySelectorAll(".puzzle-slot")[index].style.outline="3px solid #fff2a6";
+  return;
+ }
+
+ if(firstSelected===index){
+  firstSelected=null;
+  renderPuzzle();
+  return;
+ }
+
+ swapPieces(firstSelected,index);
+ firstSelected=null;
+}
+
+function swapPieces(first,second){
+ if(puzzleSolved||first===second)return;
+
+ [puzzleOrder[first],puzzleOrder[second]]=[puzzleOrder[second],puzzleOrder[first]];
+ firstSelected=null;
+ renderPuzzle();
+ checkPuzzle();
+}
+
+function checkPuzzle(){
+ if(puzzleOrder.every((piece,index)=>piece===index)){
+  puzzleSolved=true;
+  document.getElementById("puzzleStatus").textContent="YOU DID IT! 🎉 The picture is complete! ❤️";
+  spawnHeartBurst(window.innerWidth/2,window.innerHeight/2);
+  setTimeout(()=>showPage(5),1800);
+ }else{
+  document.getElementById("puzzleStatus").textContent="Keep going! You're getting closer! 💕";
+ }
+}
+
+/* QUIZ */
+const answers=[1,2,3,1,2,2];
+const selectedAnswers=[null,null,null,null,null,null];
+
+function selectAnswer(questionIndex,answerIndex,button){
+ selectedAnswers[questionIndex]=answerIndex;
+ const question=document.querySelector(`.quiz-question[data-question="${questionIndex}"]`);
+ question.querySelectorAll(".quiz-option").forEach(option=>option.classList.remove("selected"));
+ button.classList.add("selected");
+ document.getElementById("quizResult").style.display="none";
+ question.querySelectorAll(".quiz-option").forEach(option=>option.classList.remove("correct","wrong"));
+}
+
+function submitQuiz(){
+ if(selectedAnswers.some(answer=>answer===null)){
+  alert("Answer all 6 questions first! ❤️");
+  return;
+ }
+
+ let score=0;
+
+ document.querySelectorAll(".quiz-question").forEach((question,index)=>{
+  const options=question.querySelectorAll(".quiz-option");
+
+  options.forEach((option,optionIndex)=>{
+   option.classList.remove("correct","wrong");
+   const isCorrect=index===0?(optionIndex===1||optionIndex===3):optionIndex===answers[index];
+   if(isCorrect)option.classList.add("correct");
+   if(optionIndex===selectedAnswers[index]&&!isCorrect)option.classList.add("wrong");
+  });
+
+  if(index===0?(selectedAnswers[index]===1||selectedAnswers[index]===3):selectedAnswers[index]===answers[index])score++;
+ });
+
+ document.getElementById("resultScore").textContent=score+" / 6";
+
+ const title=document.getElementById("resultTitle");
+ const message=document.getElementById("resultMessage");
+
+ if(score===6){
+  title.textContent="PERFECT! 🥹❤️";
+  message.textContent="You know me so well! You got every answer right. You're amazing! 💗";
+ }else if(score>=4){
+  title.textContent="So Close! 💕";
+  message.textContent="You know me pretty well! But there's still a little more to learn about me. ❤️";
+ }else if(score>=2){
+  title.textContent="Not Bad! 💗";
+  message.textContent="Looks like you need to pay a little more attention to my favorites! 😂❤️";
+ }else{
+  title.textContent="Oh No! 🥺";
+  message.textContent="We need to get to know each other a little better. Try again! 💕";
+ }
+
+ document.getElementById("quizResult").style.display="block";
+ document.getElementById("quizResult").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetQuiz(){
+ for(let i=0;i<selectedAnswers.length;i++)selectedAnswers[i]=null;
+ document.querySelectorAll(".quiz-option").forEach(option=>option.classList.remove("selected","correct","wrong"));
+ document.getElementById("quizResult").style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* BIRTHDAY COUNTDOWN */
+function getNextBirthday(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let target=new Date(year,BIRTHDAY_MONTH-1,BIRTHDAY_DAY,0,0,0);
+
+ if(target<=now)target=new Date(year+1,BIRTHDAY_MONTH-1,BIRTHDAY_DAY,0,0,0);
+ return target;
+}
+
+function updateCountdown(){
+ const now=new Date();
+ const target=getNextBirthday();
+ let difference=Math.max(0,target-now);
+
+ const days=Math.floor(difference/86400000);
+ difference%=86400000;
+ const hours=Math.floor(difference/3600000);
+ difference%=3600000;
+ const minutes=Math.floor(difference/60000);
+ const seconds=Math.floor((difference%60000)/1000);
+
+ document.getElementById("days").textContent=String(days).padStart(3,"0");
+ document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+
+ document.getElementById("countdownNote").textContent=
+  "Next birthday: "+target.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})+" 🎂";
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* ARCADE GAME STATE */
+let balloonPoints=0;
+let balloonTimer=null;
+let balloonSpawnTimer=null;
+let balloonRemaining=15;
+let balloonRunning=false;
+let balloonWon=false;
+let balloonBest=0;
+
+let starPoints=0;
+let starTimer=null;
+let starRemaining=20;
+let starRunning=false;
+let starWon=false;
+
+function updateArcadeProgress(){
+ document.getElementById("balloonProgress").textContent=balloonWon?"✅":"🔒";
+ document.getElementById("starProgress").textContent=starWon?"✅":"🔒";
+
+ const complete=balloonWon&&starWon;
+ document.getElementById("arcadeComplete").style.display=complete?"block":"none";
+
+ document.getElementById("giftInstruction").textContent=
+  complete?"You unlocked it! Tap the gift to open your surprise! 🎁":"Win both games first, then tap the gift! 💗";
+
+ document.getElementById("giftBox").style.filter=
+  complete?"drop-shadow(0 0 25px #ffda83)":"grayscale(.4) drop-shadow(0 0 8px #ffda83)";
+}
+
+/* GAME 1 */
+const balloonColors=["#ff69ad","#b56bff","#ffca72","#ff8d8d","#8bd6d0","#c28cff"];
+
+function makeBalloon(){
+ const arena=document.getElementById("balloonArena");
+ const balloon=document.createElement("button");
+
+ balloon.className="balloon";
+ balloon.type="button";
+ balloon.textContent="🎈";
+ balloon.style.background=balloonColors[Math.floor(Math.random()*balloonColors.length)];
+ balloon.style.left=Math.max(2,Math.random()*85)+"%";
+ balloon.style.top=Math.max(5,Math.random()*68)+"%";
+ balloon.setAttribute("aria-label","Pop balloon");
+
+ balloon.addEventListener("click",(event)=>{
+  if(!balloonRunning)return;
+  balloonPoints++;
+  document.getElementById("balloonScore").textContent=balloonPoints;
+  balloon.remove();
+  spawnMiniSparkle(event.clientX,event.clientY);
+ });
+
+ arena.appendChild(balloon);
+ setTimeout(()=>balloon.remove(),2600);
+}
+
+function startBalloonGame(){
+ clearInterval(balloonTimer);
+ clearInterval(balloonSpawnTimer);
+
+ balloonPoints=0;
+ balloonRemaining=15;
+ balloonRunning=true;
+ balloonWon=false;
+
+ const arena=document.getElementById("balloonArena");
+ arena.innerHTML="";
+
+ document.getElementById("balloonScore").textContent="0";
+ document.getElementById("balloonTime").textContent="15";
+ document.getElementById("balloonStatus").textContent="Go go go! Pop those balloons! 🎈";
+ document.getElementById("balloonStart").disabled=true;
+
+ makeBalloon();
+ balloonSpawnTimer=setInterval(()=>{if(balloonRunning)makeBalloon()},500);
+
+ balloonTimer=setInterval(()=>{
+  balloonRemaining--;
+  document.getElementById("balloonTime").textContent=balloonRemaining;
+  if(balloonRemaining<=0)finishBalloonGame();
+ },1000);
+}
+
+function finishBalloonGame(){
+ balloonRunning=false;
+ clearInterval(balloonTimer);
+ clearInterval(balloonSpawnTimer);
+
+ document.querySelectorAll("#balloonArena .balloon").forEach(item=>item.remove());
+ document.getElementById("balloonStart").disabled=false;
+
+ if(balloonPoints>balloonBest)balloonBest=balloonPoints;
+ document.getElementById("balloonBest").textContent=balloonBest;
+
+ if(balloonPoints>=10){
+  balloonWon=true;
+  document.getElementById("balloonStatus").textContent="Amazing! You won the Balloon Challenge! 🏆";
+  spawnConfetti();
+ }else{
+  document.getElementById("balloonStatus").textContent="You got "+balloonPoints+" points! Try again and reach 10! 💗";
+ }
+
+ updateArcadeProgress();
+}
+
+/* GAME 2 */
+function placeStar(){
+ const arena=document.getElementById("starArena");
+ arena.innerHTML="";
+
+ const star=document.createElement("button");
+ star.className="star-target";
+ star.type="button";
+ star.textContent="⭐";
+ star.style.left=(5+Math.random()*82)+"%";
+ star.style.top=(5+Math.random()*72)+"%";
+ star.setAttribute("aria-label","Catch star");
+
+ star.addEventListener("click",()=>{
+  if(!starRunning)return;
+
+  starPoints++;
+  document.getElementById("starScore").textContent=starPoints+" / 5";
+
+  if(starPoints>=5){
+   finishStarGame(true);
+  }else{
+   placeStar();
+  }
+ });
+
+ arena.appendChild(star);
+}
+
+function startStarGame(){
+ clearInterval(starTimer);
+
+ starPoints=0;
+ starRemaining=20;
+ starRunning=true;
+ starWon=false;
+
+ document.getElementById("starScore").textContent="0 / 5";
+ document.getElementById("starTime").textContent="20";
+ document.getElementById("starStatus").textContent="Catch the stars! ⭐";
+ document.getElementById("starStart").disabled=true;
+
+ placeStar();
+
+ starTimer=setInterval(()=>{
+  starRemaining--;
+  document.getElementById("starTime").textContent=starRemaining;
+  if(starRemaining<=0)finishStarGame(false);
+ },1000);
+}
+
+function finishStarGame(won){
+ starRunning=false;
+ clearInterval(starTimer);
+ document.getElementById("starStart").disabled=false;
+
+ document.getElementById("starArena").innerHTML=
+  '<p class="arena-hint">'+(won?"You caught all 5 stars! ⭐":"Time is up! Try again!")+'</p>';
+
+ if(won){
+  starWon=true;
+  document.getElementById("starStatus").textContent="You did it! Star Champion! 🌟";
+  spawnConfetti();
+ }else{
+  document.getElementById("starStatus").textContent="You caught "+starPoints+" stars. Try again! 💗";
+ }
+
+ updateArcadeProgress();
+}
+
+/* GIFT */
+let giftOpened=false;
+
+function openGift(){
+ if(!(balloonWon&&starWon)){
+  document.getElementById("giftInstruction").textContent="Not yet! Complete both games to unlock your gift. 🎮";
+  return;
+ }
+
+ if(giftOpened)return;
+
+ giftOpened=true;
+ document.getElementById("giftBox").textContent="🎉";
+ document.getElementById("giftReveal").style.display="block";
+ document.getElementById("giftInstruction").textContent="Your surprise is open! Happy Birthday! ❤️";
+
+ spawnConfetti();
+ spawnHeartBurst(window.innerWidth/2,window.innerHeight/2);
+ document.getElementById("giftReveal").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+document.getElementById("giftBox").addEventListener("keydown",event=>{
+ if(event.key==="Enter"||event.key===" ")openGift();
+});
+
+/* VIDEO REPLAY */
+const videoEndMessage=document.getElementById("videoEndMessage");
+const videoReplay=document.getElementById("videoReplay");
+
+function replayVideo(){
+ birthdayVideo.currentTime=0;
+ birthdayVideo.play().catch(()=>{});
+}
+
+/* CONFETTI */
+function spawnConfetti(){
+ const colors=["#ffda83","#ff8dc5","#d8b4fe","#ffffff","#ff69ad"];
+
+ for(let i=0;i<65;i++){
+  const piece=document.createElement("div");
+  piece.className="confetti";
+  piece.style.left=Math.random()*100+"vw";
+  piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+  piece.style.animationDelay=Math.random()*.8+"s";
+  piece.style.animationDuration=(2+Math.random()*2)+"s";
+  piece.style.transform="rotate("+Math.random()*360+"deg)";
+
+  document.body.appendChild(piece);
+  setTimeout(()=>piece.remove(),5000);
+ }
+}
+
+function spawnMiniSparkle(x,y){
+ if(!Number.isFinite(x)||!Number.isFinite(y))return;
+
+ const sparkle=document.createElement("div");
+ sparkle.textContent="✨";
+ sparkle.style.cssText=`position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:25;font-size:24px;animation:pageIn .4s ease-out forwards`;
+
+ document.body.appendChild(sparkle);
+ setTimeout(()=>sparkle.remove(),500);
+}
+
+/* HEART PARTICLES */
+const canvas=document.getElementById("particleCanvas");
+const ctx=canvas.getContext("2d");
+
+let width=window.innerWidth;
+let height=window.innerHeight;
+let dpr=Math.min(window.devicePixelRatio||1,1.5);
+
+function resizeCanvas(){
+ width=window.innerWidth;
+ height=window.innerHeight;
+ dpr=Math.min(window.devicePixelRatio||1,1.5);
+
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+const HEART_COLORS=["#a855f7","#c084fc","#d8b4fe","#9333ea","#e9d5ff","#ff8dc5"];
+const floatParticles=[];
+const burstParticles=[];
+const FLOAT_COUNT=35;
+
+class Particle{
+ constructor(x,y,type){
+  this.x=x;
+  this.y=y;
+  this.type=type;
+  this.maxLife=type==="float"?300:65;
+  this.life=this.maxLife;
+  this.size=type==="float"?9+Math.random()*10:10+Math.random()*15;
+  this.color=HEART_COLORS[Math.floor(Math.random()*HEART_COLORS.length)];
+  this.vx=type==="float"?(Math.random()-.5)*.5:(Math.random()-.5)*9;
+  this.vy=type==="float"?-.9-Math.random()*1.5:(Math.random()-.5)*9-2;
+  this.rotation=Math.random()*Math.PI;
+  this.rotationSpeed=(Math.random()-.5)*.06;
+ }
+
+ update(){
+  this.x+=this.vx;
+  this.y+=this.vy;
+  this.rotation+=this.rotationSpeed;
+  this.life--;
+
+  if(this.type==="burst"){
+   this.vy+=.14;
+   this.vx*=.99;
+  }
+
+  return this.life>0;
+ }
+
+ draw(){
+  ctx.save();
+  ctx.globalAlpha=Math.max(0,this.life/this.maxLife);
+  ctx.translate(this.x,this.y);
+  ctx.rotate(this.rotation);
+  ctx.fillStyle=this.color;
+  ctx.font=`${this.size}px Georgia`;
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText("♥",0,0);
+  ctx.restore();
+ }
+}
+
+for(let i=0;i<FLOAT_COUNT;i++){
+ const p=new Particle(Math.random()*width,Math.random()*height,"float");
+ p.life=Math.random()*p.maxLife;
+ floatParticles.push(p);
+}
+
+function spawnHeartBurst(x,y){
+ for(let i=0;i<35;i++){
+  if(burstParticles.length>=100)break;
+  burstParticles.push(new Particle(x,y,"burst"));
+ }
+}
+
+let animationFrame=null;
+
+function animateParticles(){
+ ctx.clearRect(0,0,width,height);
+
+ for(let i=floatParticles.length-1;i>=0;i--){
+  const p=floatParticles[i];
+
+  if(!p.update()){
+   floatParticles.splice(i,1);
+   floatParticles.push(new Particle(Math.random()*width,height+15,"float"));
+  }else{
+   p.draw();
+  }
+ }
+
+ for(let i=burstParticles.length-1;i>=0;i--){
+  const p=burstParticles[i];
+
+  if(!p.update()){
+   burstParticles.splice(i,1);
+  }else{
+   p.draw();
+  }
+ }
+
+ animationFrame=requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  if(animationFrame){
+   cancelAnimationFrame(animationFrame);
+   animationFrame=null;
+  }
+ }else if(!animationFrame){
+  animateParticles();
+ }
+});
+
+/* FLOATING DECORATIONS */
+const emojis=["❤️","💕","💗","✨","⭐","💖","🌸"];
+
+function createFloating(){
+ if(document.hidden)return;
+ if(document.querySelectorAll(".floating").length>=12)return;
+
+ const item=document.createElement("div");
+ item.className="floating";
+ item.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+
+ item.style.cssText=`
+  position:fixed;
+  bottom:-40px;
+  left:${Math.random()*100}vw;
+  pointer-events:none;
+  z-index:10;
+  font-size:${14+Math.random()*15}px;
+  animation:floatUp ${4+Math.random()*3}s linear forwards;
+ `;
+
+ document.body.appendChild(item);
+ setTimeout(()=>item.remove(),8000);
+}
+
+const floatingStyle=document.createElement("style");
+floatingStyle.textContent=`@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}`;
+document.head.appendChild(floatingStyle);
+
+setInterval(createFloating,1000);
+
+/* INITIAL ARCADE STATUS */
+updateArcadeProgress();
+</script>
+</body>
+</html>
